@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio | Creative Developer</title>
+    <!-- Tailwind CSS (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-slate-950 text-slate-300 antialiased selection:bg-brand-500/30;
+            }
+        }
+        @layer utilities {
+            .glass {
+                @apply bg-slate-900/40 backdrop-blur-xl border border-white/10;
+            }
+            .glass-card {
+                @apply bg-slate-900/60 backdrop-blur-md border border-white/5 hover:border-brand-500/50 transition-all duration-500;
+            }
+            .text-glow {
+                text-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            }
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            @apply bg-slate-950;
+        }
+        ::-webkit-scrollbar-thumb {
+            @apply bg-slate-800 rounded-full border-2 border-slate-950 hover:bg-brand-600 transition-colors;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-900/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-indigo-900/20 rounded-full blur-[150px] delay-1000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 px-6 py-4">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between glass px-6 py-3 rounded-full">
+            <a href="#" class="font-display font-bold text-2xl text-white tracking-tight flex items-center gap-2 group">
+                <span class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-sm transform group-hover:rotate-12 transition-transform">VP</span>
+                Ved<span class="text-brand-500">Patel</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="hover:text-brand-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-brand-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-brand-400 transition-colors">Projects</a>
+                <a href="#contact" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full transition-all shadow-lg shadow-brand-900/20">Hire Me</a>
+            </div>
+            
+            <button class="md:hidden text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center pt-24 px-6">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-widest">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                        </span>
+                        Available for Projects
+                    </div>
+                    
+                    <h1 class="font-display text-5xl md:text-7xl font-extrabold text-white leading-tight">
+                        Crafting Digital <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-indigo-400 text-glow">Experiences</span> That Matter.
+                    </h1>
+                    
+                    <p class="text-lg text-slate-400 max-w-xl leading-relaxed">
+                        I'm a full-stack developer specializing in building modern, performant, and user-centric web applications. 
+                        Let's turn your vision into pixel-perfect reality.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="#projects" class="group px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-2xl flex items-center gap-2 transition-all hover:-translate-y-1 shadow-2xl shadow-brand-900/40">
+                            View My Work
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#contact" class="px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl border border-white/5 transition-all hover:-translate-y-1">
+                            Contact Me
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-6 pt-6 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        <i data-lucide="twitter" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="relative w-72 h-72 md:w-[450px] md:h-[450px] animate-float">
+                        <!-- Decorative Orbits -->
+                        <div class="absolute inset-[-10%] border border-slate-800 rounded-full animate-pulse-slow"></div>
+                        <div class="absolute inset-[-20%] border border-slate-900 rounded-full"></div>
+                        
+                        <!-- Profile Image Wrapper -->
+                        <div class="h-full w-full rounded-[60px] overflow-hidden border-4 border-slate-900 shadow-2xl rotate-3 transform transition-transform hover:rotate-0 duration-700 bg-slate-900">
+                            <img src="C:\Users\ved patel\Downloads\self.jpg" alt="Profile Image" class="w-full h-full object-cover">
+                        </div>
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute top-1/4 -left-12 glass-card px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce">
+                            <div class="p-2 bg-brand-500/20 rounded-lg">
+                                <i data-lucide="code-2" class="w-6 h-6 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-bold uppercase mb-1">Developer</p>
+                                <p class="text-white font-bold">Full-Stack</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="max-w-7xl mx-auto px-6 py-24">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center space-y-2">
+                    <p class="text-4xl font-display font-black text-white">2+</p>
+                    <p class="text-xs text-brand-500 font-bold tracking-widest uppercase">Years Exp</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <p class="text-4xl font-display font-black text-white">40+</p>
+                    <p class="text-xs text-brand-500 font-bold tracking-widest uppercase">Projects Done</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <p class="text-4xl font-display font-black text-white">15+</p>
+                    <p class="text-xs text-brand-500 font-bold tracking-widest uppercase">Happy Clients</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <p class="text-4xl font-display font-black text-white">100%</p>
+                    <p class="text-xs text-brand-500 font-bold tracking-widest uppercase">Reliability</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 px-6 bg-slate-950/50">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+                <div class="space-y-6">
+                    <h2 class="font-display text-4xl font-bold text-white">About Me</h2>
+                    <p class="text-slate-400 leading-relaxed text-lg">
+                        I am a passionate problem solver with a deep love for clean code and intuitive design. 
+                        My journey in tech began with a curiosity about how things work on the internet, 
+                        and it has evolved into a career dedicated to creating seamless digital experiences.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed text-lg">
+                        When I'm not coding, you'll find me exploring new technologies, 
+                        contributing to open-source projects, or perfecting my craft in UI animations.
+                    </p>
+                    <div class="pt-6">
+                        <a href="#" class="inline-flex items-center gap-2 text-brand-400 font-bold hover:text-brand-300 transition-colors">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            Download Resume
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4 pt-12">
+                        <div class="glass-card p-6 rounded-3xl h-40 flex flex-col justify-end">
+                            <i data-lucide="layout" class="w-8 h-8 text-indigo-400 mb-4"></i>
+                            <h3 class="text-white font-bold">UI Design</h3>
+                        </div>
+                        <div class="glass-card p-6 rounded-3xl h-56 flex flex-col justify-end bg-gradient-to-br from-brand-600/20 to-transparent">
+                            <i data-lucide="database" class="w-8 h-8 text-brand-400 mb-4"></i>
+                            <h3 class="text-white font-bold">Backend Ops</h3>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="glass-card p-6 rounded-3xl h-56 flex flex-col justify-end">
+                            <i data-lucide="zap" class="w-8 h-8 text-yellow-400 mb-4"></i>
+                            <h3 class="text-white font-bold">Performance</h3>
+                        </div>
+                        <div class="glass-card p-6 rounded-3xl h-40 flex flex-col justify-end">
+                            <i data-lucide="smartphone" class="w-8 h-8 text-rose-400 mb-4"></i>
+                            <h3 class="text-white font-bold">Responsive</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 px-6">
+            <div class="max-w-7xl mx-auto text-center space-y-6 mb-16">
+                <h2 class="font-display text-4xl font-bold text-white">Technological Arsenal</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">The tools and frameworks I use to bring ideas to life.</p>
+            </div>
+            
+            <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- Skill cards -->
+                <div class="glass-card p-6 rounded-3xl text-center space-y-4 group">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto transition-transform group-hover:scale-110">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <p class="text-white font-bold text-sm">HTML5</p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center space-y-4 group">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto transition-transform group-hover:scale-110">
+                        <span class="text-2xl">🎨</span>
+                    </div>
+                    <p class="text-white font-bold text-sm">CSS3</p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center space-y-4 group">
+                    <div class="w-12 h-12 bg-yellow-500/10 rounded-2xl flex items-center justify-center mx-auto transition-transform group-hover:scale-110">
+                        <span class="text-2xl">📜</span>
+                    </div>
+                    <p class="text-white font-bold text-sm">JavaScript</p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center space-y-4 group">
+                    <div class="w-12 h-12 bg-teal-500/10 rounded-2xl flex items-center justify-center mx-auto transition-transform group-hover:scale-110">
+                        <span class="text-2xl">⚛️</span>
+                    </div>
+                    <p class="text-white font-bold text-sm">React</p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center space-y-4 group">
+                    <div class="w-12 h-12 bg-sky-500/10 rounded-2xl flex items-center justify-center mx-auto transition-transform group-hover:scale-110">
+                        <span class="text-2xl">🌊</span>
+                    </div>
+                    <p class="text-white font-bold text-sm">Tailwind</p>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center space-y-4 group">
+                    <div class="w-12 h-12 bg-green-500/10 rounded-2xl flex items-center justify-center mx-auto transition-transform group-hover:scale-110">
+                        <span class="text-2xl">📦</span>
+                    </div>
+                    <p class="text-white font-bold text-sm">Node.js</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 px-6 bg-slate-950/50">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+                <div class="space-y-4 text-left">
+                    <h2 class="font-display text-4xl font-bold text-white text-left">Featured Projects</h2>
+                    <p class="text-slate-500">A curation of my most impactful engineering and design work.</p>
+                </div>
+                <div class="flex gap-4">
+                    <button class="w-12 h-12 rounded-full border border-slate-800 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 text-white transition-all">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button class="w-12 h-12 rounded-full border border-slate-800 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 text-white transition-all">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card group rounded-[40px] overflow-hidden p-4">
+                    <div class="h-64 rounded-[32px] overflow-hidden relative mb-8">
+                        <img src="/C:/Users/ved patel/.gemini/antigravity/brain/d5389615-8f97-4545-afcc-ee94d10a5282/project_thumbnail_1_1781268836526.png" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="#" class="px-6 py-3 bg-white text-black font-bold rounded-full">Explore Project</a>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-400 font-bold text-xs tracking-widest uppercase">Fintech App</span>
+                            <div class="flex gap-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-white/5 text-slate-400">React</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-white/5 text-slate-400">Firebase</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">NovaPay Dashboard</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            A comprehensive financial management system with real-time analytics, glassmorphic UI, and bank-grade security.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="glass-card group rounded-[40px] overflow-hidden p-4">
+                    <div class="h-64 rounded-[32px] overflow-hidden relative mb-8">
+                        <img src="/C:/Users/ved patel/.gemini/antigravity/brain/d5389615-8f97-4545-afcc-ee94d10a5282/project_thumbnail_2_1781268849732.png" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="#" class="px-6 py-3 bg-white text-black font-bold rounded-full">Explore Project</a>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand-400 font-bold text-xs tracking-widest uppercase">AI SaaS</span>
+                            <div class="flex gap-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-white/5 text-slate-400">Next.js</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-white/5 text-slate-400">Python</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Synapse AI</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            A neural network visualization tool that helps developers understand machine learning models through interactive 3D graphs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 px-6 overflow-hidden">
+            <div class="max-w-7xl mx-auto glass-card rounded-[60px] p-8 md:p-20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 blur-[100px]"></div>
+                
+                <div class="grid lg:grid-cols-2 gap-16 relative z-10">
+                    <div class="space-y-10">
+                        <h2 class="font-display text-5xl font-bold text-white">Let's start <br/>a conversation.</h2>
+                        <p class="text-slate-400 text-lg">
+                            Ready to take your digital presence to the next level? 
+                            Fill out the form or reach out through my socials.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-6">
+                                <div class="w-14 h-14 bg-brand-600/20 rounded-2xl flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-6 h-6 text-brand-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-bold uppercase mb-1">Email</p>
+                                    <p class="text-white font-bold">vedrpatel07@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6">
+                                <div class="w-14 h-14 bg-indigo-600/20 rounded-2xl flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-indigo-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-bold uppercase mb-1">Location</p>
+                                    <p class="text-white font-bold">Guj, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Full Name" class="w-full px-6 py-4 rounded-3xl bg-slate-950/50 border border-white/5 focus:border-brand-500 focus:outline-none transition-colors text-white placeholder:text-slate-600">
+                            <input type="email" placeholder="Email Address" class="w-full px-6 py-4 rounded-3xl bg-slate-950/50 border border-white/5 focus:border-brand-500 focus:outline-none transition-colors text-white placeholder:text-slate-600">
+                        </div>
+                        <input type="text" placeholder="Subject" class="w-full px-6 py-4 rounded-3xl bg-slate-950/50 border border-white/5 focus:border-brand-500 focus:outline-none transition-colors text-white placeholder:text-slate-600">
+                        <textarea placeholder="Tell me about your project..." rows="5" class="w-full px-6 py-4 rounded-[40px] bg-slate-950/50 border border-white/5 focus:border-brand-500 focus:outline-none transition-colors text-white placeholder:text-slate-600"></textarea>
+                        <button type="submit" class="w-full py-5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-full transition-all hover:shadow-2xl hover:shadow-brand-900/40">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <p class="text-slate-500 text-sm uppercase tracking-widest font-bold">
+                &copy; 2024 VED PATEL. ALL RIGHTS RESERVED.
+            </p>
+            <div class="flex items-center gap-8 text-sm text-slate-400 font-medium">
+                <a href="#" class="hover:text-brand-400 transition-colors">Privacy</a>
+                <a href="#" class="hover:text-brand-400 transition-colors">Contact</a>
+                <div class="flex items-center gap-4 ml-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-brand-600 transition-all text-white"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-brand-600 transition-all text-white"><i data-lucide="github" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('px-8', 'py-4');
+                nav.classList.remove('px-6', 'py-3');
+            } else {
+                nav.classList.remove('px-8', 'py-4');
+                nav.classList.add('px-6', 'py-3');
+            }
+        });
+
+        // Form Submission Intercept
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Message Sent! ✨';
+                btn.classList.replace('bg-brand-600', 'bg-green-600');
+                e.target.reset();
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-green-600', 'bg-brand-600');
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+
+        // Add smooth entrance animations using Intersection Observer
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            // Add initial hidden state classes
+            // el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000');
+            // observer.observe(el);
+        });
+    </script>
+</body>
+</html>

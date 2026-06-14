@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribute to Nikola Tesla | The Man Who Invented the Twentieth Century</title>
+    <meta name="description" content="A premium tribute page celebrating the life, inventions, and legacy of Nikola Tesla.">
+    <link rel="stylesheet" href="tribute.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #8a2be2;
+    --secondary-color: #00f2ff;
+    --bg-dark: #0a0a0c;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --accent-gradient: linear-gradient(135deg, #8a2be2, #00f2ff);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+/* Header & Hero */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(10, 10, 12, 0.7), rgba(10, 10, 12, 0.7)), url('tesla_hero.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(transparent, var(--bg-dark));
+}
+
+h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    letter-spacing: -2px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    animation: fadeInUp 1s ease-out 0.5s both;
+}
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+section {
+    margin-bottom: 8rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition);
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-gradient);
+    border-radius: 2px;
+}
+
+/* Grid Layouts */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 20px 40px rgba(138, 43, 226, 0.2);
+}
+
+.card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+/* Biography Section */
+.bio-content {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+}
+
+.bio-text {
+    flex: 1;
+}
+
+.bio-image {
+    flex: 1;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+}
+
+.bio-image img {
+    width: 100%;
+    display: block;
+    transition: var(--transition);
+}
+
+.bio-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Admiration Section */
+.admiration {
+    background: var(--accent-gradient);
+    padding: 6rem 4rem;
+    border-radius: 40px;
+    text-align: center;
+    color: #fff;
+}
+
+.admiration h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.admiration p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3.5rem;
+    }
+    .bio-content {
+        flex-direction: column;
+    }
+    .bio-image {
+        order: -1;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header id="hero">
+        <h1>NIKOLA TESLA</h1>
+        <p class="subtitle">The Prophet of the Electric Age</p>
+    </header>
+
+    <main>
+        <!-- Biography Section -->
+        <section id="biography">
+            <h2 class="section-title">A Visionary's Journey</h2>
+            <div class="bio-content">
+                <div class="bio-text">
+                    <p>Born in 1856 in Smiljan, Croatia, Nikola Tesla was a man whose mind lived in the future. He didn't just see the world as it was; he saw it as it could be—powered by invisible currents and connected across oceans without wires.</p>
+                    <br>
+                    <p>Tesla's brilliance led him to work with Thomas Edison, but his superior vision for <strong>Alternating Current (AC)</strong> eventually won the "War of Currents," providing the foundation for the modern power grids we use today.</p>
+                </div>
+                <div class="bio-image">
+                    <img src="tesla_hero.png" alt="Nikola Tesla in his laboratory">
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Grid -->
+        <section id="achievements">
+            <h2 class="section-title">Groundbreaking Inventions</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>The Tesla Coil</h3>
+                    <p>An electrical resonant transformer circuit used to produce high-voltage, low-current, high-frequency alternating-current electricity.</p>
+                </div>
+                <div class="card">
+                    <h3>Polyphase System</h3>
+                    <p>The development of the AC motor and polyphase power transmission system revolutionized industry and domestic life.</p>
+                </div>
+                <div class="card">
+                    <h3>Radio & Robotics</h3>
+                    <p>Tesla demonstrated the first remote-controlled boat and held the foundational patents for radio technology.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visual Highlight -->
+        <section id="visual">
+            <div class="bio-image" style="max-height: 500px;">
+                <img src="tesla_coil.png" alt="Tesla Coil Experiment" style="object-fit: cover;">
+            </div>
+        </section>
+
+        <!-- Why I Admire -->
+        <section id="admire" class="admiration">
+            <h2>Why He Inspires Me</h2>
+            <p>
+                I adore Nikola Tesla not just for his incredible inventions, but for his relentless pursuit of knowledge over profit. He was a pure scientist who dreamt of free energy for everyone. His ability to visualize complex machines in his mind before ever touching a tool is a testament to the power of human imagination. He reminds us that the greatest pioneers are often the ones the world isn't yet ready for.
+            </p>
+        </section>
+
+        <!-- Notable Quotes -->
+        <section id="quotes">
+            <h2 class="section-title">Words of Wisdom</h2>
+            <div class="grid">
+                <div class="card">
+                    <p><em>"The present is theirs; the future, for which I really worked, is mine."</em></p>
+                </div>
+                <div class="card">
+                    <p><em>"If you want to find the secrets of the universe, think in terms of energy, frequency and vibration."</em></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 4rem; color: var(--text-muted); border-top: 1px solid var(--bg-card);">
+        <p>&copy; 2026 Crafted with admiration for the Lightning Man.</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

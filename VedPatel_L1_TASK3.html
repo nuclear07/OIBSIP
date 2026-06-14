@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraTemp | Premium Temperature Converter</title>
+    <meta name="description" content="A sleek, modern temperature converter with support for Celsius, Fahrenheit, and Kelvin. Built with glassmorphism and smooth animations.">
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --bg-dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-blobs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        .blob {
+            position: absolute;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: move 20s infinite alternate linear;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            left: -100px;
+            background: var(--accent);
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            right: -150px;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            top: 40%;
+            left: 60%;
+            background: var(--primary);
+            animation-duration: 25s;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(100px, 100px) rotate(360deg); }
+        }
+
+        /* Main Container */
+        .converter-container {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 3rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: translateY(0);
+            transition: var(--transition);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Form Styling */
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.85rem;
+            padding-left: 0.5rem;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: #fff;
+            font-size: 1.1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input[type="number"]:focus, select:focus {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Removing arrows from number input */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .grid-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .convert-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .convert-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .convert-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Result Area */
+        .result-container {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .result-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .result-unit {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 400;
+        }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            padding-left: 0.5rem;
+            display: none;
+        }
+
+        /* Custom Select Style */
+        select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Micro-interactions */
+        .floating-icon {
+            position: absolute;
+            right: 1.25rem;
+            top: 2.7rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            .converter-container {
+                padding: 2rem 1.5rem;
+            }
+            .grid-options {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="converter-container" id="mainContainer">
+        <div class="header">
+            <p>Thermal Utility</p>
+            <h1>AuraTemp</h1>
+        </div>
+
+        <div class="input-group">
+            <label class="label" for="tempInput">Input Temperature</label>
+            <input type="number" id="tempInput" placeholder="e.g. 25" step="any">
+            <p class="error-msg" id="errorMessage">Please enter a valid number</p>
+        </div>
+
+        <div class="grid-options">
+            <div class="input-group">
+                <label class="label">From</label>
+                <select id="fromUnit">
+                    <option value="C">Celsius (°C)</option>
+                    <option value="F">Fahrenheit (°F)</option>
+                    <option value="K">Kelvin (K)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label class="label">To</label>
+                <select id="toUnit">
+                    <option value="F">Fahrenheit (°F)</option>
+                    <option value="C" selected>Celsius (°C)</option>
+                    <option value="K">Kelvin (K)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="convert-btn" id="convertBtn">
+            Convert Now
+        </button>
+
+        <div class="result-container" id="resultContainer">
+            <p class="result-label">Converted Result</p>
+            <div class="result-value">
+                <span id="outputValue">0</span>
+                <span class="result-unit" id="outputUnit">°C</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tempInput = document.getElementById('tempInput');
+        const fromUnit = document.getElementById('fromUnit');
+        const toUnit = document.getElementById('toUnit');
+        const convertBtn = document.getElementById('convertBtn');
+        const resultContainer = document.getElementById('resultContainer');
+        const outputValue = document.getElementById('outputValue');
+        const outputUnit = document.getElementById('outputUnit');
+        const errorMessage = document.getElementById('errorMessage');
+
+        function validateInput() {
+            const val = tempInput.value;
+            if (val === '' || isNaN(val)) {
+                errorMessage.style.display = 'block';
+                tempInput.style.borderColor = '#ef4444';
+                return false;
+            }
+            errorMessage.style.display = 'none';
+            tempInput.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            return true;
+        }
+
+        function convert() {
+            if (!validateInput()) return;
+
+            const input = parseFloat(tempInput.value);
+            const from = fromUnit.value;
+            const to = toUnit.value;
+            let result;
+
+            // Normalize to Celsius first
+            let celsius;
+            if (from === 'C') {
+                celsius = input;
+            } else if (from === 'F') {
+                celsius = (input - 32) * 5 / 9;
+            } else if (from === 'K') {
+                celsius = input - 273.15;
+            }
+
+            // Convert from Celsius to Target
+            if (to === 'C') {
+                result = celsius;
+            } else if (to === 'F') {
+                result = (celsius * 9 / 5) + 32;
+            } else if (to === 'K') {
+                result = celsius + 273.15;
+            }
+
+            // Formatting output
+            const formattedResult = Number.isInteger(result) ? result : result.toFixed(2);
+            
+            // Animation sequence
+            resultContainer.classList.remove('visible');
+            
+            setTimeout(() => {
+                outputValue.textContent = formattedResult;
+                outputUnit.textContent = to === 'K' ? 'K' : `°${to}`;
+                resultContainer.classList.add('visible');
+                
+                // Add a subtle bounce effect
+                document.getElementById('mainContainer').style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    document.getElementById('mainContainer').style.transform = 'scale(1)';
+                }, 200);
+            }, 100);
+        }
+
+        convertBtn.addEventListener('click', convert);
+
+        // Allow Enter key to trigger conversion
+        tempInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') convert();
+        });
+
+        // Auto-validate on input
+        tempInput.addEventListener('input', () => {
+            if (tempInput.value !== '') {
+                errorMessage.style.display = 'none';
+                tempInput.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

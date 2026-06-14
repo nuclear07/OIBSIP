@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZestySip | Premium Cold-Pressed Juice & Wellness Cafe</title>
+    <!-- Tailwind CSS (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Outfit', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            850: '#1c1917',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-subtle': 'pulse-subtle 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'pulse-subtle': {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                            '50%': { transform: 'scale(1.05)', opacity: '0.8' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                @apply bg-white/10 backdrop-blur-md;
+            }
+            .glass-dark {
+                @apply bg-stone-900/60 backdrop-blur-lg;
+            }
+            .grid-bg {
+                background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+                background-size: 40px 40px;
+            }
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            @apply bg-stone-100;
+        }
+        ::-webkit-scrollbar-thumb {
+            @apply bg-stone-300 rounded-full hover:bg-stone-400;
+        }
+
+        .scroll-mt-header {
+            scroll-margin-top: 5rem;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen grid-bg relative text-stone-900 antialiased overflow-x-hidden">
+    <!-- Decorative Blur Spheres -->
+    <div
+        class="fixed top-0 right-0 w-[500px] h-[500px] bg-orange-200/20 rounded-full blur-[100px] -z-10 pointer-events-none">
+    </div>
+    <div
+        class="fixed top-[40%] left-[-100px] w-[600px] h-[600px] bg-green-100/30 rounded-full blur-[120px] -z-10 pointer-events-none">
+    </div>
+    <div
+        class="fixed bottom-[10%] right-[-100px] w-[500px] h-[500px] bg-rose-100/25 rounded-full blur-[100px] -z-10 pointer-events-none">
+    </div>
+
+    <!-- Header / Navbar -->
+    <header id="main-nav" class="sticky top-0 z-50 px-4 md:px-8 py-4 glass border-b border-stone-200/30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <span
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-orange-200 group-hover:scale-105 transition-transform">
+                    Z
+                </span>
+                <span
+                    class="font-serif text-2xl font-bold tracking-tight text-stone-900 group-hover:text-orange-600 transition-colors">
+                    Zesty<span class="text-orange-500">Sip</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-medium text-stone-600">
+                <a href="#menu" class="hover:text-orange-600 transition-colors relative group py-1">
+                    Menu
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#mixer" class="hover:text-orange-600 transition-colors relative group py-1">
+                    SipLab Mixer
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#benefits" class="hover:text-orange-600 transition-colors relative group py-1">
+                    Benefits
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#testimonials" class="hover:text-orange-600 transition-colors relative group py-1">
+                    Reviews
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <button id="cart-btn"
+                        class="w-11 h-11 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-700 hover:bg-stone-50 hover:text-orange-600 hover:border-orange-200 transition-all cursor-pointer relative">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count"
+                            class="hidden absolute -top-1 -right-1 w-5 h-5 bg-orange-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-white">0</span>
+                    </button>
+                </div>
+                <a href="#menu"
+                    class="bg-stone-900 hover:bg-stone-800 text-white font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-stone-200 transition-all hover:-translate-y-0.5 active:translate-y-0 text-sm md:block hidden">
+                    Order Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero"
+        class="max-w-7xl mx-auto px-4 md:px-8 pt-12 pb-20 md:py-24 grid md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-7 space-y-8 text-left">
+            <div id="hero-badge"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-100 text-orange-700 font-semibold text-xs tracking-wider uppercase opacity-0 translate-y-4 transition-all duration-700">
+                <i data-lucide="sparkles" class="w-4 h-4 text-orange-500"></i>
+                100% Organic & Cold-Pressed Daily
+            </div>
+
+            <h1 id="hero-title"
+                class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-stone-900 leading-[1.1] opacity-0 translate-y-4 transition-all duration-700 delay-100">
+                Nourish Your Body With <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">
+                    Nature's Finest Drops
+                </span>
+            </h1>
+
+            <p id="hero-desc"
+                class="text-lg text-stone-600 max-w-xl leading-relaxed opacity-0 translate-y-4 transition-all duration-700 delay-200">
+                We gently hydraulic-press organic, locally-sourced produce to seal in 5x more vitamins and live enzymes.
+                Raw, delicious wellness, crafted fresh and bottled with zero preservatives.
+            </p>
+
+            <div id="hero-ctas"
+                class="flex flex-wrap items-center gap-4 pt-2 opacity-0 translate-y-4 transition-all duration-700 delay-300">
+                <a href="#menu"
+                    class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-orange-100 flex items-center gap-2 transition-all hover:-translate-y-0.5 active:translate-y-0">
+                    Explore Signature Menu
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#mixer"
+                    class="bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 font-bold px-8 py-4 rounded-full shadow-md transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2">
+                    Mix Custom Juice
+                    <i data-lucide="compass" class="w-5 h-5 text-orange-500"></i>
+                </a>
+            </div>
+
+            <div id="hero-stats"
+                class="pt-6 border-t border-stone-200/70 grid grid-cols-3 gap-6 max-w-lg opacity-0 translate-y-4 transition-all duration-700 delay-400">
+                <div>
+                    <p class="text-3xl font-bold text-stone-900 font-serif">4.9★</p>
+                    <p class="text-xs text-stone-500 mt-1 uppercase font-bold">2,500+ Reviews</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-stone-900 font-serif">100%</p>
+                    <p class="text-xs text-stone-500 mt-1 uppercase font-bold">Organic Produce</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-stone-900 font-serif">Zero</p>
+                    <p class="text-xs text-stone-500 mt-1 uppercase font-bold">Added Sugars</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:col-span-5 relative flex justify-center">
+            <div id="hero-image-container"
+                class="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-gradient-to-br from-orange-400/20 to-amber-300/30 flex items-center justify-center p-6 opacity-0 scale-75 transition-all duration-1000 delay-200">
+                <div class="absolute inset-4 rounded-full border border-orange-500/10 border-dashed animate-spin-slow">
+                </div>
+                <img src="/C:/Users/ved patel/.gemini/antigravity/brain/0943b039-0ac3-43f2-82f4-eb5f7f6ef2ed/zestysip_hero_juice_1780982122629.png"
+                    alt="ZestySip Hero" class="w-full h-full object-contain relative z-10 drop-shadow-2xl rounded-2xl">
+
+                <div
+                    class="absolute -top-4 -right-4 glass px-4 py-3 rounded-2xl shadow-md flex items-center gap-2 border border-white/60 z-20">
+                    <span class="text-xl">🍓</span>
+                    <div class="text-left">
+                        <p class="text-xs font-bold text-stone-800">Fresh Berries</p>
+                        <p class="text-[10px] text-stone-500 font-semibold uppercase">High Antioxidants</p>
+                    </div>
+                </div>
+
+                <div
+                    class="absolute -bottom-2 -left-6 glass px-4 py-3 rounded-2xl shadow-md flex items-center gap-2 border border-white/60 z-20">
+                    <span class="text-xl">🍊</span>
+                    <div class="text-left">
+                        <p class="text-xs font-bold text-stone-800">Citrus Extract</p>
+                        <p class="text-[10px] text-stone-500 font-semibold uppercase">Vit-C Powerhouse</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Menu -->
+    <section id="menu" class="max-w-7xl mx-auto px-4 md:px-8 py-20 border-t border-stone-200/40 scroll-mt-header">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 font-serif">Our Signature Blends
+            </h2>
+            <p class="text-stone-600">Expertly balanced recipes designed to target specific health needs. Organic, raw,
+                and deliciously refreshing.</p>
+
+            <div class="flex flex-wrap justify-center gap-2 pt-4" id="menu-filters">
+                <button data-filter="all"
+                    class="filter-btn active px-5 py-2 rounded-full font-semibold text-sm capitalize transition-all duration-200 cursor-pointer bg-stone-900 text-white shadow-md">All
+                    Blends</button>
+                <button data-filter="immune"
+                    class="filter-btn px-5 py-2 rounded-full font-semibold text-sm capitalize transition-all duration-200 cursor-pointer bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900">Immune
+                    Support</button>
+                <button data-filter="detox"
+                    class="filter-btn px-5 py-2 rounded-full font-semibold text-sm capitalize transition-all duration-200 cursor-pointer bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900">Detox
+                    Box</button>
+                <button data-filter="energy"
+                    class="filter-btn px-5 py-2 rounded-full font-semibold text-sm capitalize transition-all duration-200 cursor-pointer bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900">Energy
+                    Boost</button>
+            </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8" id="menu-grid">
+            <!-- Menu items will be injected here -->
+        </div>
+    </section>
+
+    <!-- SipLab Mixer Section -->
+    <section id="mixer" class="bg-stone-900 text-stone-100 py-24 relative overflow-hidden scroll-mt-header">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.08)_0,transparent_60%)] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-semibold text-xs tracking-wider uppercase">
+                    <i data-lucide="compass" class="w-4 h-4 animate-spin-slow"></i>
+                    SipLab Juice Laboratory
+                </div>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-white">Mix Your Own Vibe</h2>
+                <p class="text-stone-400">Select up to 4 raw ingredients. Our interactive mixer computes the exact taste
+                    notes, nutrients, and color of your personalized cold-pressed bottle.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-stretch">
+                <!-- Ingredients Grid -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="flex justify-between items-center bg-stone-850 p-4 rounded-2xl border border-stone-800">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <span>1.</span> Select Ingredients
+                        </h3>
+                        <span id="selection-count" class="text-sm font-bold text-orange-400">0/4 selected</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3" id="ingredients-grid">
+                        <!-- Ingredients injected here -->
+                    </div>
+
+                    <button id="reset-mixer"
+                        class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-stone-800 hover:bg-stone-800 text-stone-400 hover:text-white transition-all text-sm font-bold uppercase tracking-wider">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Clear Lab Beaker
+                    </button>
+                </div>
+
+                <!-- Mixer Display -->
+                <div
+                    class="lg:col-span-3 glass-dark rounded-[40px] p-8 border border-white/5 relative min-h-[500px] flex flex-col items-center justify-between">
+                    <p class="text-[10px] font-bold tracking-[0.2em] text-stone-500 uppercase">SipLab Beaker</p>
+
+                    <!-- Beaker Graphic -->
+                    <div class="relative w-40 h-64 flex flex-col items-center justify-end pb-8">
+                        <div
+                            class="absolute top-[8px] w-24 h-4 bg-stone-700 rounded-full border-b border-stone-600 z-20">
+                        </div>
+                        <div
+                            class="absolute top-3 w-28 h-52 border-[3px] border-stone-700/80 rounded-b-3xl rounded-t-lg bg-stone-950/20 backdrop-blur-sm overflow-hidden z-10">
+                            <div id="liquid"
+                                class="absolute bottom-0 left-0 right-0 h-0 transition-all duration-700 ease-in-out bg-stone-500 origin-bottom">
+                                <div id="blender-bubbles" class="hidden absolute inset-0 overflow-hidden">
+                                    <div
+                                        class="bubble w-2 h-2 rounded-full bg-white/40 absolute bottom-0 left-1/4 animate-bounce">
+                                    </div>
+                                    <div
+                                        class="bubble w-3 h-3 rounded-full bg-white/20 absolute bottom-2 left-1/2 animate-ping">
+                                    </div>
+                                    <div
+                                        class="bubble w-1.5 h-1.5 rounded-full bg-white/30 absolute bottom-4 left-3/4 animate-pulse">
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute inset-y-0 right-2 flex flex-col justify-between py-6 text-[8px] text-stone-600 font-mono">
+                                <span>— 400ml</span>
+                                <span>— 300ml</span>
+                                <span>— 200ml</span>
+                                <span>— 100ml</span>
+                            </div>
+                        </div>
+                        <div id="blender-base"
+                            class="w-36 h-12 bg-gradient-to-b from-stone-800 to-stone-950 border border-stone-700 rounded-t-xl rounded-b-2xl shadow-xl flex items-center justify-center relative z-20">
+                            <button id="blend-btn"
+                                class="w-8 h-8 rounded-full bg-stone-900 border border-stone-700 text-stone-700 transition-all disabled:opacity-50 flex items-center justify-center">
+                                <i data-lucide="flame" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="blender-status" class="text-xs text-stone-500 font-medium h-4 mt-4">Add ingredients to start
+                    </p>
+                </div>
+
+                <!-- Analysis Panel -->
+                <div class="lg:col-span-4 glass-dark rounded-[40px] p-8 border border-white/5 relative flex flex-col"
+                    id="analysis-panel">
+                    <!-- Placeholder Content -->
+                    <div id="analysis-placeholder" class="m-auto flex flex-col items-center gap-4 text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-stone-850 flex items-center justify-center border border-stone-800">
+                            <i data-lucide="activity" class="w-8 h-8 text-stone-500"></i>
+                        </div>
+                        <h4 class="font-bold">Analysis Standby</h4>
+                        <p class="text-sm text-stone-500 leading-relaxed">Add ingredients and click the **Blend** button
+                            to see molecular analytics.</p>
+                    </div>
+
+                    <!-- Result Content (hidden by default) -->
+                    <div id="analysis-result"
+                        class="hidden h-full flex flex-col justify-between animate-in fade-in zoom-in duration-500">
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                                        <span
+                                            class="text-[10px] font-bold tracking-widest text-green-500 uppercase">Analysis
+                                            Complete</span>
+                                    </div>
+                                    <h3 id="result-name" class="text-2xl font-serif font-bold text-white">Custom Blend
+                                    </h3>
+                                    <p id="result-benefit"
+                                        class="text-xs text-orange-400 italic mt-1 font-medium italic"></p>
+                                </div>
+                                <div id="result-color-box"
+                                    class="w-10 h-10 rounded-2xl border border-white/20 shadow-lg"></div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 bg-stone-950/40 p-4 rounded-3xl border border-stone-800">
+                                <div>
+                                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1">
+                                        Calories</p>
+                                    <p id="stat-calories" class="text-xl font-bold text-white">0 kcal</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1">
+                                        Vitamin C</p>
+                                    <p id="stat-vitc" class="text-xl font-bold text-white">0% DV</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <p class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Taste Notes</p>
+                                <div class="space-y-3" id="taste-bars">
+                                    <!-- Taste bars injected here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="add-custom-cart"
+                            class="w-full mt-8 bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-xl shadow-orange-950/20 transition-all hover:-translate-y-1">
+                            Add Custom Mix ($8.90)
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Benefits -->
+    <section id="benefits" class="max-w-7xl mx-auto px-4 md:px-8 py-24 scroll-mt-header">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 font-serif">Why Cold-Pressed?</h2>
+            <p class="text-stone-600">The process defines the nutrient density. We respect the raw energy of nature.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div
+                class="group p-8 rounded-[40px] bg-white border border-stone-200/60 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                    <i data-lucide="flame" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-900 mb-4">Zero Thermal Heat</h3>
+                <p class="text-stone-600 leading-relaxed text-sm">We use hydraulic presses that eliminate
+                    heat-generating metal blades, protecting nutrients from oxidation.</p>
+            </div>
+            <div
+                class="group p-8 rounded-[40px] bg-white border border-stone-200/60 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-green-600 mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                    <i data-lucide="leaf" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-900 mb-4">100% Organic Farms</h3>
+                <p class="text-stone-600 leading-relaxed text-sm">Sourced strictly from certified local organic farms.
+                    Zero pesticides, maximum raw plant energy.</p>
+            </div>
+            <div
+                class="group p-8 rounded-[40px] bg-white border border-stone-200/60 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-900 mb-4">Pure Integrity</h3>
+                <p class="text-stone-600 leading-relaxed text-sm">No pasteurization, no added water, and zero
+                    preservatives. Strictly raw, cold fluid in every bottle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials"
+        class="bg-orange-50/50 py-24 border-y border-orange-100/40 scroll-mt-header overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-xs font-bold text-orange-600 uppercase tracking-widest">Community Love</span>
+                <h2 class="text-3xl md:text-5xl font-bold font-serif text-stone-900">What People Are Saying</h2>
+            </div>
+
+            <div class="relative max-w-2xl mx-auto">
+                <div id="testimonial-slider" class="overflow-hidden">
+                    <div id="testimonial-track" class="flex transition-transform duration-500 ease-out">
+                        <!-- Testimonials injected here -->
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 mt-12">
+                    <button id="prev-test"
+                        class="w-12 h-12 rounded-full bg-white border border-stone-200 flex items-center justify-center hover:bg-stone-50 hover:border-orange-500 hover:text-orange-600 transition-all shadow-sm">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="next-test"
+                        class="w-12 h-12 rounded-full bg-white border border-stone-200 flex items-center justify-center hover:bg-stone-50 hover:border-orange-500 hover:text-orange-600 transition-all shadow-sm">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-3xl mx-auto px-4 md:px-8 py-24">
+        <div class="text-center mb-16 space-y-4">
+            <h2 class="text-3xl font-bold font-serif text-stone-900">Juicy Questions?</h2>
+            <p class="text-stone-600">Find answers about our process, delivery, and nutrition.</p>
+        </div>
+        <div class="space-y-4" id="faq-container">
+            <!-- FAQs injected here -->
+        </div>
+    </section>
+
+    <!-- CTA & Footer -->
+    <section class="max-w-7xl mx-auto px-4 md:px-8 pb-12">
+        <div
+            class="bg-gradient-to-r from-orange-500 to-amber-500 rounded-[60px] p-12 md:p-24 text-center text-white relative overflow-hidden shadow-2xl shadow-orange-200">
+            <div
+                class="absolute top-[-50px] left-[-50px] w-60 h-60 bg-white/10 rounded-full blur-[40px] pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-[-60px] right-[-60px] w-80 h-80 bg-amber-400/20 rounded-full blur-[60px] pointer-events-none">
+            </div>
+
+            <div class="relative z-10 max-w-xl mx-auto space-y-8">
+                <h2 class="text-4xl md:text-5xl font-bold font-serif">Get 15% Off Your First Box</h2>
+                <p class="text-amber-50 text-lg opacity-90">Join our Zesty community and get fresh juice delivered to
+                    your door.</p>
+                <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Email Address" required
+                        class="flex-1 px-8 py-4 rounded-full bg-white text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-4 focus:ring-amber-300 font-semibold shadow-lg">
+                    <button type="submit"
+                        class="bg-stone-900 hover:bg-stone-850 text-white font-bold px-10 py-4 rounded-full shadow-lg transition-transform active:scale-95 whitespace-nowrap">Join
+                        Tribes</button>
+                </form>
+                <div id="newsletter-msg" class="hidden font-bold text-amber-200 animate-bounce">Success! Check your
+                    email!</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-stone-900 text-stone-400 pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-4 gap-12 text-left mb-16">
+            <div class="space-y-6">
+                <div class="flex items-center gap-2">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center text-white font-bold text-lg">Z</span>
+                    <span class="font-serif text-xl font-bold text-white uppercase tracking-tighter">ZestySip</span>
+                </div>
+                <p class="text-sm leading-relaxed">Premium organic cold-pressed juice. Delivered fresh, bottled with
+                    love, and zero waste mission.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Menu</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Juice Blends</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Detox Plans</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Lab Mixer</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Company</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Our Farms</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Sustainability</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase text-xs tracking-[0.2em]">Follow</h4>
+                <div class="flex gap-4">
+                    <a href="#"
+                        class="w-10 h-10 rounded-full border border-stone-800 flex items-center justify-center hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all"><i
+                            data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full border border-stone-800 flex items-center justify-center hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all"><i
+                            data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 md:px-8 pt-8 border-t border-stone-800 text-[10px] text-center uppercase tracking-[0.2em] opacity-50">
+            &copy; 2024 ZESTYSIP CAFE. DESIGNED FOR WELLNESS.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Data
+        const INGREDIENTS = [
+            { id: 'orange', name: 'Orange', color: '#f97316', nutrition: { cal: 45, vitC: 85, anti: 45 }, taste: { sweet: 80, sour: 40, spice: 0, earthy: 10 }, emoji: '🍊', benefit: 'Immunity' },
+            { id: 'strawberry', name: 'Berry', color: '#ef4444', nutrition: { cal: 32, vitC: 60, anti: 80 }, taste: { sweet: 70, sour: 30, spice: 0, earthy: 5 }, emoji: '🍓', benefit: 'Skin Glow' },
+            { id: 'kale', name: 'Kale', color: '#16a34a', nutrition: { cal: 35, vitC: 110, anti: 90 }, taste: { sweet: 10, sour: 10, spice: 0, earthy: 85 }, emoji: '🥬', benefit: 'Detox' },
+            { id: 'ginger', name: 'Ginger', color: '#eab308', nutrition: { cal: 20, vitC: 15, anti: 85 }, taste: { sweet: 15, sour: 20, spice: 95, earthy: 55 }, emoji: '🫚', benefit: 'Recovery' },
+            { id: 'pineapple', name: 'Pine', color: '#fbbf24', nutrition: { cal: 50, vitC: 90, anti: 65 }, taste: { sweet: 90, sour: 50, spice: 0, earthy: 10 }, emoji: '🍍', benefit: 'Digest' },
+            { id: 'beetroot', name: 'Beet', color: '#9d174d', nutrition: { cal: 43, vitC: 10, anti: 95 }, taste: { sweet: 40, sour: 5, spice: 0, earthy: 90 }, emoji: '🔴', benefit: 'Stamina' },
+            { id: 'mint', name: 'Mint', color: '#22c55e', nutrition: { cal: 5, vitC: 5, anti: 40 }, taste: { sweet: 10, sour: 10, spice: 15, earthy: 20 }, emoji: '🌿', benefit: 'Soothing' },
+            { id: 'lemon', name: 'Lemon', color: '#fbbf24', nutrition: { cal: 15, vitC: 95, anti: 30 }, taste: { sweet: 5, sour: 95, spice: 0, earthy: 5 }, emoji: '🍋', benefit: 'Alkalize' },
+            { id: 'blueberry', name: 'Blue', color: '#3b82f6', nutrition: { cal: 57, vitC: 15, anti: 99 }, taste: { sweet: 75, sour: 20, spice: 0, earthy: 15 }, emoji: '🫐', benefit: 'Brain' },
+        ];
+
+        const MENU_ITEMS = [
+            { id: 1, name: 'Citrus Vitality', category: 'immune', price: '$7.50', color: '#f97316', tag: 'Best Seller', desc: 'Cold-pressed ginger, orange, and turmeric boost.', ingredients: ['Orange', 'Ginger', 'Turmeric'], gradient: 'from-orange-500/10 to-amber-500/10' },
+            { id: 2, name: 'Crimson Glow', category: 'detox', price: '$8.00', color: '#9d174d', tag: 'Beauty', desc: 'Iron-rich mix of beets, apples, and mint.', ingredients: ['Beetroot', 'Apple', 'Mint'], gradient: 'from-pink-500/10 to-rose-500/10' },
+            { id: 3, name: 'Jungle Detox', category: 'detox', price: '$8.50', color: '#16a34a', tag: 'Super Green', desc: 'Leafy organic kale, cucumber, and lime.', ingredients: ['Kale', 'Cucumber', 'Lime'], gradient: 'from-emerald-500/10 to-teal-500/10' },
+            { id: 4, name: 'Golden Sol', category: 'energy', price: '$7.90', color: '#eab308', tag: 'Hydrate', desc: 'Tropical pineapple and coconut energy.', ingredients: ['Pineapple', 'Mango', 'Coconut'], gradient: 'from-yellow-500/10 to-amber-500/10' },
+        ];
+
+        const TESTIMONIALS = [
+            { author: 'Elena Rostova', role: 'Wellness Coach', quote: 'SipLab changed my morning routine. The custom mixer is so fun!', rating: 5, avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&auto=format&fit=crop' },
+            { author: 'Marcus Vance', role: 'Athlete', quote: 'The glassmorphic styling is beautiful, and the juices are even better.', rating: 5, avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&auto=format&fit=crop' },
+            { author: 'Clara Tremblay', role: 'Scientist', quote: 'Absolutely delicious! The compostable packaging is a huge win.', rating: 5, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&auto=format&fit=crop' },
+        ];
+
+        const FAQS = [
+            { q: 'What does cold-pressed mean?', a: 'It means we use a hydraulic press to extract juice without heat, preserving 5x more nutrients.' },
+            { q: 'Is it 100% organic?', a: 'Yes! Every ingredient is sourced from certified organic local farms.' },
+            { q: 'How long does it stay fresh?', a: 'Since it is raw and unpasteurized, we recommend drinking it within 3-4 days.' },
+        ];
+
+        // State
+        let selectedIngredients = [];
+        let cartCount = 0;
+        let activeFilter = 'all';
+        let currentTestimonial = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Animation Entrances
+            setTimeout(() => {
+                const els = ['hero-badge', 'hero-title', 'hero-desc', 'hero-ctas', 'hero-stats', 'hero-image-container'];
+                els.forEach(id => {
+                    const el = document.getElementById(id);
+                    el.classList.remove('opacity-0', 'translate-y-4', 'scale-75');
+                    el.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+                });
+            }, 100);
+
+            renderMenu();
+            renderIngredients();
+            renderTestimonials();
+            renderFAQs();
+            setupEventListeners();
+        });
+
+        // Functions
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = activeFilter === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeFilter);
+            grid.innerHTML = filtered.map(item => `
+                <div class="group relative rounded-[40px] p-8 border border-white bg-gradient-to-br ${item.gradient} transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full blur-3xl opacity-20 transition-transform group-hover:scale-150" style="background-color: ${item.color}"></div>
+                    <div class="relative z-10 flex flex-col justify-between h-full">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="px-3 py-1 rounded-full bg-white/80 text-[10px] font-bold uppercase tracking-widest text-stone-600">${item.tag}</span>
+                            <span class="font-serif text-xl font-bold text-stone-900">${item.price}</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-stone-900 mb-2">${item.name}</h3>
+                            <p class="text-xs text-stone-500 leading-relaxed mb-6">${item.desc}</p>
+                            <div class="flex flex-wrap gap-1.5 mb-8">
+                                ${item.ingredients.map(ing => `<span class="px-2 py-0.5 rounded-md bg-stone-100/50 text-[10px] text-stone-500 font-bold">${ing}</span>`).join('')}
+                            </div>
+                        </div>
+                        <button class="add-to-cup w-full py-4 rounded-2xl bg-stone-900 text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-stone-850 active:scale-95 transition-all">
+                            Add to Cup <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+
+            // Add to cart events
+            document.querySelectorAll('.add-to-cup').forEach(btn => {
+                btn.onclick = () => updateCart();
+            });
+        }
+
+        function renderIngredients() {
+            const grid = document.getElementById('ingredients-grid');
+            grid.innerHTML = INGREDIENTS.map(ing => `
+                <button data-id="${ing.id}" class="ingredient-card p-4 rounded-3xl border border-stone-800 bg-stone-900 flex flex-col items-center justify-center gap-2 transition-all hover:border-orange-500 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-transparent group-hover:bg-orange-500/5 transition-colors"></div>
+                    <span class="text-2xl">${ing.emoji}</span>
+                    <span class="text-[10px] font-bold text-stone-400 uppercase tracking-tighter">${ing.name}</span>
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.ingredient-card').forEach(btn => {
+                btn.onclick = () => toggleIngredient(btn.dataset.id);
+            });
+        }
+
+        function toggleIngredient(id) {
+            const index = selectedIngredients.findIndex(ing => ing.id === id);
+            if (index > -1) {
+                selectedIngredients.splice(index, 1);
+            } else if (selectedIngredients.length < 4) {
+                selectedIngredients.push(INGREDIENTS.find(ing => ing.id === id));
+            } else {
+                alert("Max 4 ingredients allowed!");
+                return;
+            }
+            updateMixerUI();
+        }
+
+        function updateMixerUI() {
+            document.querySelectorAll('.ingredient-card').forEach(btn => {
+                const isSelected = selectedIngredients.some(ing => ing.id === btn.dataset.id);
+                btn.classList.toggle('border-orange-500', isSelected);
+                btn.classList.toggle('bg-stone-800', isSelected);
+            });
+
+            document.getElementById('selection-count').innerText = `${selectedIngredients.length}/4 selected`;
+
+            const liquid = document.getElementById('liquid');
+            const height = selectedIngredients.length * 20;
+            liquid.style.height = `${height}%`;
+
+            if (selectedIngredients.length > 0) {
+                const avgColor = getAverageColor(selectedIngredients.map(i => i.color));
+                liquid.style.backgroundColor = avgColor;
+                document.getElementById('blend-btn').classList.remove('text-stone-700');
+                document.getElementById('blend-btn').classList.add('text-orange-500', 'animate-pulse');
+            } else {
+                liquid.style.backgroundColor = 'transparent';
+                document.getElementById('blend-btn').classList.add('text-stone-700');
+                document.getElementById('blend-btn').classList.remove('text-orange-500', 'animate-pulse');
+                resetAnalysis();
+            }
+        }
+
+        function getAverageColor(colors) {
+            let r = 0, g = 0, b = 0;
+            colors.forEach(hex => {
+                const int = parseInt(hex.slice(1), 16);
+                r += (int >> 16) & 255;
+                g += (int >> 8) & 255;
+                b += int & 255;
+            });
+            return `rgb(${Math.round(r / colors.length)}, ${Math.round(g / colors.length)}, ${Math.round(b / colors.length)})`;
+        }
+
+        function setupEventListeners() {
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelector('.filter-btn.active').classList.remove('active', 'bg-stone-900', 'text-white', 'shadow-md');
+                    document.querySelector('.filter-btn:not(.active)').classList.add('bg-white', 'border', 'border-stone-200', 'text-stone-600');
+
+                    btn.classList.add('active', 'bg-stone-900', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'border', 'border-stone-200', 'text-stone-600');
+                    activeFilter = btn.dataset.filter;
+                    renderMenu();
+                };
+            });
+
+            // Blend action
+            document.getElementById('blend-btn').onclick = runBlend;
+            document.getElementById('reset-mixer').onclick = () => {
+                selectedIngredients = [];
+                updateMixerUI();
+            };
+
+            // Testimonials
+            document.getElementById('prev-test').onclick = () => moveTestimonial(-1);
+            document.getElementById('next-test').onclick = () => moveTestimonial(1);
+
+            // Newsletter
+            document.getElementById('newsletter-form').onsubmit = (e) => {
+                e.preventDefault();
+                document.getElementById('newsletter-form').classList.add('hidden');
+                document.getElementById('newsletter-msg').classList.remove('hidden');
+            };
+        }
+
+        function runBlend() {
+            if (selectedIngredients.length === 0) return;
+
+            document.getElementById('blender-status').innerText = "Blending raw essence...";
+            document.getElementById('blender-bubbles').classList.remove('hidden');
+            document.getElementById('liquid').classList.add('animate-pulse');
+
+            setTimeout(() => {
+                document.getElementById('blender-bubbles').classList.add('hidden');
+                document.getElementById('liquid').classList.remove('animate-pulse');
+                document.getElementById('blender-status').innerText = "Blend Ready!";
+                showAnalysis();
+            }, 1500);
+        }
+
+        function showAnalysis() {
+            const p = document.getElementById('analysis-placeholder');
+            const r = document.getElementById('analysis-result');
+            p.classList.add('hidden');
+            r.classList.remove('hidden');
+
+            // Stats
+            const stats = selectedIngredients.reduce((acc, ing) => {
+                acc.cal += ing.nutrition.cal;
+                acc.vitC += ing.nutrition.vitC;
+                acc.anti += ing.nutrition.anti;
+                acc.sweet += ing.taste.sweet;
+                acc.sour += ing.taste.sour;
+                acc.earthy += ing.taste.earthy;
+                return acc;
+            }, { cal: 0, vitC: 0, anti: 0, sweet: 0, sour: 0, earthy: 0 });
+
+            const count = selectedIngredients.length;
+            document.getElementById('stat-calories').innerText = `${Math.round(stats.cal * 0.8)} kcal`;
+            document.getElementById('stat-vitc').innerText = `${Math.round(stats.vitC / count)}%`;
+            document.getElementById('result-color-box').style.backgroundColor = getAverageColor(selectedIngredients.map(i => i.color));
+
+            const name = selectedIngredients.length === 1 ? `${selectedIngredients[0].name} Elixir` : "SipLab Custom Blend";
+            document.getElementById('result-name').innerText = name;
+            document.getElementById('result-benefit').innerText = `Primary Benefit: ${selectedIngredients[0].benefit}`;
+
+            const tastes = [
+                { label: 'Sweetness', val: Math.round(stats.sweet / count), color: 'bg-amber-400' },
+                { label: 'Sourness', val: Math.round(stats.sour / count), color: 'bg-lime-400' },
+                { label: 'Earthy', val: Math.round(stats.earthy / count), color: 'bg-green-600' }
+            ];
+
+            document.getElementById('taste-bars').innerHTML = tastes.map(t => `
+                <div>
+                    <div class="flex justify-between text-[10px] font-bold text-stone-500 mb-1">
+                        <span>${t.label}</span>
+                        <span>${t.val}%</span>
+                    </div>
+                    <div class="h-1 bg-stone-800 rounded-full overflow-hidden">
+                        <div class="h-full ${t.color}" style="width: ${t.val}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetAnalysis() {
+            document.getElementById('analysis-placeholder').classList.remove('hidden');
+            document.getElementById('analysis-result').classList.add('hidden');
+            document.getElementById('blender-status').innerText = "Add ingredients to start";
+        }
+
+        function updateCart() {
+            cartCount++;
+            const counter = document.getElementById('cart-count');
+            counter.innerText = cartCount;
+            counter.classList.remove('hidden');
+            counter.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 300 });
+        }
+
+        function renderTestimonials() {
+            const track = document.getElementById('testimonial-track');
+            track.innerHTML = TESTIMONIALS.map(t => `
+                <div class="min-w-full px-4 text-center">
+                    <div class="bg-white p-8 md:p-12 rounded-[40px] shadow-sm border border-orange-100 flex flex-col items-center gap-6">
+                        <p class="text-xl md:text-2xl text-stone-800 font-serif leading-relaxed italic">"${t.quote}"</p>
+                        <div class="flex items-center gap-4">
+                            <img src="${t.avatar}" class="w-14 h-14 rounded-full object-cover">
+                            <div class="text-left">
+                                <p class="font-bold text-stone-900">${t.author}</p>
+                                <p class="text-xs text-stone-500 font-bold uppercase tracking-wider">${t.role}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function moveTestimonial(dir) {
+            currentTestimonial = (currentTestimonial + dir + TESTIMONIALS.length) % TESTIMONIALS.length;
+            document.getElementById('testimonial-track').style.transform = `translateX(-${currentTestimonial * 100}%)`;
+        }
+
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = FAQS.map((f, i) => `
+                <div class="border-b border-stone-200">
+                    <button class="faq-btn w-full py-6 flex justify-between items-center text-left font-bold text-stone-800" onclick="toggleFaq(${i})">
+                        <span>${f.q}</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform" id="faq-icon-${i}"></i>
+                    </button>
+                    <div id="faq-ans-${i}" class="hidden pb-6 text-sm text-stone-500 leading-relaxed">${f.a}</div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFaq(i) {
+            const ans = document.getElementById(`faq-ans-${i}`);
+            const icon = document.getElementById(`faq-icon-${i}`);
+            const isOpen = !ans.classList.contains('hidden');
+
+            document.querySelectorAll('[id^="faq-ans-"]').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="faq-icon-"]').forEach(el => el.classList.remove('rotate-180'));
+
+            if (!isOpen) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+    </script>
+</body>
+
+</html>
